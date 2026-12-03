@@ -4,160 +4,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Controlcar | Modelo de site (demonstração)</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alfa-slab-one@5/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
+<title>Controlcar | Oficina especializada na Vila Carrão (modelo de demonstração)</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
 <style>
-  :root {
-    --parede: #0f4d3a;
-    --parede-sombra: #0a3628;
-    --faixa: #f2c230;
-    --concreto: #e3e6e8;
-    --grafite: #1c2126;
-    --cal: #ffffff;
-    --zap: #1faa59;
-    --relevo: 4px 4px 0 var(--parede-sombra);
-    --tam-nome: clamp(28px, 10.5vw, 124px);
-  }
+  :root { --azul: #0f4d3a; --azul-escuro: #093426; --amarelo: #f2c230; --tinta: #1c2430; --texto: #3d4753; --cinza: #f2f3f5; --linha: #d9dde3; --zap: #1a9b50; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Archivo", "Segoe UI", system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: var(--grafite); background: var(--concreto); }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body { font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.55; color: var(--texto); background: #fff; }
+  img { display: block; max-width: 100%; }
   a { color: inherit; }
-  a:focus-visible, .botao:focus-visible { outline: 3px solid var(--grafite); outline-offset: 3px; }
-  .miolo { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .miolo { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3, .logo, .fone, nav a, .botao { font-family: "Oswald", "Arial Narrow", sans-serif; }
+  h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 600; color: var(--tinta); line-height: 1.15; }
 
-  .aviso { background: var(--grafite); color: var(--cal); font-size: 13.5px; text-align: center; padding: 9px 14px; }
+  .aviso { background: #fff7cf; color: #4d4300; font-size: 14px; text-align: center; padding: 7px 14px; border-bottom: 1px solid #eadf9c; }
 
-  /* Fachada: o letreiro é o destaque da página */
-  .fachada { background: var(--parede); color: var(--cal); padding: 64px 0 0; position: relative; overflow: hidden; }
-  .fachada::before { content: ""; position: absolute; inset: 0; background:
-      linear-gradient(180deg, rgba(255,255,255,.07), transparent 38%),
-      repeating-linear-gradient(90deg, transparent 0 118px, rgba(0,0,0,.07) 118px 120px); pointer-events: none; }
-  .letreiro { position: relative; font-family: "Alfa Slab One", "Archivo", Impact, sans-serif; font-weight: 400; line-height: .92; letter-spacing: -.01em; text-transform: uppercase; }
-  .letreiro .nome { display: block; font-size: var(--tam-nome); color: var(--faixa); text-shadow: var(--relevo); }
-  .letreiro .ramo { display: block; font-size: clamp(26px, 6.2vw, 68px); margin-top: 10px; }
-  .chamada { position: relative; max-width: 46ch; font-size: 19px; margin: 26px 0 30px; color: rgba(255,255,255,.88); }
-  .acoes { position: relative; display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 46px; }
-  .botao { display: inline-block; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 24px; border-radius: 6px; }
-  .botao.zap { background: var(--zap); color: var(--cal); box-shadow: 0 4px 0 rgba(0,0,0,.35); }
-  .botao.liso { background: transparent; color: var(--cal); border: 2px solid rgba(255,255,255,.6); }
-  .rodape-fachada { position: relative; background: var(--faixa); color: var(--grafite); }
-  .rodape-fachada .miolo { display: flex; flex-wrap: wrap; gap: 6px 36px; padding-top: 14px; padding-bottom: 14px; font-weight: 600; }
+  /* Cabeçalho: logo à esquerda, telefone à direita, menu em faixa */
+  .cabecalho .miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+  .logo { display: inline-block; text-decoration: none; background: var(--azul); color: #fff; padding: 9px 20px 10px; border-radius: 50% / 46%; border: 3px solid var(--amarelo); text-align: center; line-height: 1; transform: rotate(-2deg); }
+  .logo b { display: block; font-size: 26px; font-weight: 600; letter-spacing: .04em; }
+  .logo span { display: block; font-size: 12.5px; font-weight: 500; letter-spacing: .22em; color: var(--amarelo); margin-top: 3px; }
+  .contato-topo { text-align: right; }
+  .contato-topo em { display: block; font-size: 17px; color: var(--tinta); margin-bottom: 6px; }
+  .fone { display: inline-flex; align-items: center; gap: 9px; background: var(--zap); color: #fff; text-decoration: none; font-size: 21px; font-weight: 500; padding: 8px 16px; border-radius: 4px; }
+  .fone svg { width: 22px; height: 22px; }
+  nav { background: var(--azul); position: sticky; top: 0; z-index: 10; }
+  nav .miolo { display: flex; gap: 4px; }
+  nav a { color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; letter-spacing: .03em; padding: 13px 18px; }
+  nav a:hover { background: var(--azul-escuro); }
+
+  /* Abertura: foto inteira, texto centralizado */
+  .abertura { position: relative; background: #222 center / cover no-repeat; color: #fff; text-align: center; }
+  .abertura::before { content: ""; position: absolute; inset: 0; background: rgba(8, 16, 34, .58); }
+  .abertura .miolo { position: relative; padding: 92px 0 100px; }
+  h1 { font-size: clamp(34px, 5.6vw, 58px); font-weight: 600; line-height: 1.12; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  .abertura p { font-size: 21px; max-width: 36em; margin: 16px auto 28px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-size: 20px; font-weight: 500; letter-spacing: .02em; padding: 13px 26px; border-radius: 4px; }
+  .botao svg { width: 22px; height: 22px; }
+  .botao.amarelo { background: var(--amarelo); color: var(--tinta); }
+  .botao.amarelo:hover { filter: brightness(.93); }
+  .botao.verde { background: var(--zap); color: #fff; }
+  .botao.azul { background: var(--azul); color: #fff; }
+
+  .faixa { background: var(--azul-escuro); color: #fff; }
+  .faixa .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; padding: 15px 0; font-size: 18px; }
+  .faixa b { color: var(--amarelo); font-weight: 600; }
 
   section { padding: 70px 0; }
-  h2 { font-family: "Alfa Slab One", "Archivo", sans-serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 8px; }
-  .apoio { color: #4d5861; max-width: 56ch; margin-bottom: 30px; }
+  .duas { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+  .duas img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border: 6px solid #fff; box-shadow: 0 2px 14px rgba(0,0,0,.18); }
+  .intro { margin: 12px 0 22px; }
+  .lista { list-style: none; columns: 2; column-gap: 34px; }
+  .lista li { break-inside: avoid; padding: 11px 0 11px 22px; border-bottom: 1px solid var(--linha); position: relative; }
+  .lista li::before { content: ""; position: absolute; left: 0; top: 20px; width: 10px; height: 10px; background: var(--amarelo); border: 2px solid var(--azul); }
+  .lista b { color: var(--tinta); font-weight: 600; display: block; }
+  .lista span { font-size: 16.5px; }
+  .obs { margin-top: 20px; font-size: 16.5px; }
+  .obs a { color: var(--azul); font-weight: 600; }
 
-  /* Tabela de serviços, como a placa pendurada no balcão */
-  .placa { background: var(--cal); border: 3px solid var(--grafite); border-radius: 4px; padding: 6px 26px; columns: 2; column-gap: 46px; }
-  .placa li { list-style: none; break-inside: avoid; padding: 17px 0; border-bottom: 2px dotted #b7bfc5; }
-  .placa strong { display: block; font-size: 19px; font-weight: 600; }
-  .placa span { color: #4d5861; font-size: 15.5px; }
+  /* Orçamento: caixa sobre foto */
+  .orcamento { background: #333 center / cover no-repeat; position: relative; padding: 76px 0; }
+  .orcamento::before { content: ""; position: absolute; inset: 0; background: rgba(10, 12, 18, .5); }
+  .caixa { position: relative; background: #fff; max-width: 640px; margin: 0 auto; padding: 36px 40px 40px; border-top: 6px solid var(--amarelo); }
+  .caixa ol { margin: 18px 0 26px 22px; }
+  .caixa li { padding: 6px 0 6px 6px; }
+  .caixa li::marker { font-family: "Oswald", sans-serif; font-weight: 600; color: var(--azul); font-size: 21px; }
+  .caixa li b { color: var(--tinta); }
 
-  .piso { background: var(--grafite); color: var(--cal); }
-  .piso .apoio { color: #b3bcc3; }
-  .passos { list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
-  .passos li { counter-increment: passo; border-top: 6px solid var(--faixa); padding-top: 16px; }
-  .passos li::before { content: counter(passo); font-family: "Alfa Slab One", sans-serif; font-size: 44px; line-height: 1; color: var(--faixa); display: block; margin-bottom: 8px; }
-  .passos strong { display: block; font-size: 19px; margin-bottom: 4px; }
-  .passos p { color: #c9d0d6; font-size: 16px; }
+  .cinza { background: var(--cinza); }
+  .onde { display: grid; grid-template-columns: 1.3fr .7fr; gap: 34px; margin-top: 26px; }
+  iframe { width: 100%; height: 100%; min-height: 360px; border: 1px solid var(--linha); }
+  address { font-style: normal; font-size: 19px; color: var(--tinta); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  th, td { text-align: left; font-weight: 400; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  td { text-align: right; font-weight: 600; color: var(--tinta); }
+  .onde .botao { width: 100%; margin-bottom: 10px; font-size: 18px; }
 
-  .onde { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
-  .endereco { font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 20px; }
-  .onde .botao.mapa { background: var(--parede); color: var(--cal); }
-  table { width: 100%; border-collapse: collapse; background: var(--cal); border: 3px solid var(--grafite); border-radius: 4px; }
-  th, td { text-align: left; padding: 13px 18px; border-bottom: 2px dotted #b7bfc5; font-weight: 400; }
-  tr:last-child th, tr:last-child td { border-bottom: 0; }
-  td { font-weight: 600; text-align: right; }
+  footer { background: var(--azul-escuro); color: #c6d2ea; padding: 36px 0 96px; font-size: 16px; }
+  footer .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; }
+  footer b { display: block; font-family: "Oswald", sans-serif; font-size: 22px; font-weight: 500; color: #fff; letter-spacing: .03em; }
+  footer small { display: block; width: 100%; font-size: 14px; color: #93a4c6; border-top: 1px solid rgba(255,255,255,.15); padding-top: 16px; }
 
-  footer { background: var(--parede-sombra); color: rgba(255,255,255,.8); font-size: 14px; padding: 24px 0 96px; }
-  .fixo { position: fixed; left: 0; right: 0; bottom: 0; display: none; padding: 10px 14px; background: var(--cal); border-top: 3px solid var(--grafite); z-index: 5; }
-  .fixo .botao { display: block; text-align: center; }
+  .fixo { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 8px 10px; background: #fff; border-top: 1px solid var(--linha); }
+  .fixo .botao { width: 100%; }
 
-  @media (max-width: 760px) {
-    .placa { columns: 1; padding: 4px 18px; }
-    .passos { grid-template-columns: 1fr; gap: 26px; }
-    .onde { grid-template-columns: 1fr; }
-    .fachada { padding-top: 44px; }
+  @media (max-width: 800px) {
+    .cabecalho .miolo { padding: 12px 0; }
+    .logo b { font-size: 24px; } .logo span { font-size: 11px; }
+    .contato-topo em { display: none; }
+    .fone { font-size: 17px; padding: 8px 12px; }
+    nav .miolo { justify-content: space-between; width: 100%; }
+    nav a { font-size: 15.5px; padding: 11px 10px; flex: 1; text-align: center; }
+    .abertura .miolo { padding: 60px 0 66px; }
+    .abertura p { font-size: 19px; }
+    .faixa .miolo { flex-direction: column; }
+    section { padding: 50px 0; }
+    .duas, .onde { grid-template-columns: 1fr; gap: 28px; }
+    .lista { columns: 1; }
+    .orcamento { padding: 40px 0; }
+    .caixa { padding: 26px 22px 30px; margin: 0 20px; }
     .fixo { display: block; }
-    section { padding: 52px 0; }
   }
 </style>
 </head>
 <body>
 
-<div class="aviso">Demonstração: modelo de site feito para a Controlcar. Não é o site oficial. A lista de serviços é um exemplo a confirmar com a oficina.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9.300 8.300c-.5 3.200 2.600 6.400 6 6.300l.9-1.500-1.900-1.100-.8.8c-.9-.4-1.600-1.100-2-2l.8-.8L11.200 8l-1.900.3Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
 
-<header class="fachada">
+<div class="aviso">Modelo de demonstração feito para a Controlcar. Não é o site oficial. Fotos ilustrativas e lista de serviços de exemplo.</div>
+
+<header class="cabecalho">
   <div class="miolo">
-    <h1 class="letreiro"><span class="nome">Controlcar</span><span class="ramo">Automobilística Especializada</span></h1>
-    <p class="chamada">Oficina especializada na Vila Carrão. Chame no WhatsApp, conte o que o carro está apresentando e peça seu orçamento.</p>
-    <div class="acoes">
-      <a class="botao zap" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Pedir orçamento no WhatsApp</a>
-      <a class="botao liso" href="#onde">Ver endereço e horário</a>
-    </div>
-  </div>
-  <div class="rodape-fachada">
-    <div class="miolo">
-      <span>Praça Aurélio Lombardi, 91, Vila Carrão</span>
-      <span>Segunda a sexta, 8h às 18h</span>
-      <span>Sábado, 8h às 13h</span>
+    <a class="logo" href="#" aria-label="Controlcar"><b>CONTROLCAR</b><span>AUTOMOBILÍSTICA</span></a>
+    <div class="contato-topo">
+      <em>Oficina especializada na Vila Carrão</em>
+      <a class="fone" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>(11) 94753-2538</a>
     </div>
   </div>
 </header>
-
-<section id="servicos">
+<nav aria-label="Principal">
   <div class="miolo">
-    <h2>Principais serviços</h2>
-    <p class="apoio">Não achou o que precisa? Pergunte no WhatsApp.</p>
-    <ul class="placa">
-      <li><strong>Diagnóstico</strong><span>Avaliação de falhas, barulhos e luzes no painel.</span></li>
-      <li><strong>Revisão preventiva</strong><span>Antes de viagem ou conforme a quilometragem.</span></li>
-      <li><strong>Motor e câmbio</strong><span>Vazamentos, correias e manutenção.</span></li>
-      <li><strong>Suspensão e freios</strong><span>Amortecedores, pastilhas, discos e fluido.</span></li>
-      <li><strong>Injeção eletrônica</strong><span>Diagnóstico e correção de falhas.</span></li>
-      <li><strong>Arrefecimento</strong><span>Superaquecimento, radiador e mangueiras.</span></li>
-    </ul>
+    <a href="#servicos">Serviços</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="#onde">Onde fica</a>
   </div>
-</section>
+</nav>
 
-<section class="piso" id="orcamento">
-  <div class="miolo">
-    <h2>Como pedir seu orçamento</h2>
-    <p class="apoio">Três passos, tudo pelo WhatsApp.</p>
-    <ol class="passos">
-      <li><strong>Chame no WhatsApp</strong><p>Conte o que o carro está apresentando e combine o melhor horário.</p></li>
-      <li><strong>Leve o carro</strong><p>A oficina avalia o veículo e passa o orçamento.</p></li>
-      <li><strong>Aprove o serviço</strong><p>Com o orçamento aprovado, o serviço é feito e você é avisado para retirar o carro.</p></li>
-    </ol>
+<main>
+  <div class="abertura" style="background-image:url('https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=1800&q=70')">
+    <div class="miolo">
+      <h1>Oficina especializada na Vila Carrão</h1>
+      <p>Conte pelo WhatsApp qual é o carro e o que ele está apresentando, e combine um horário para trazer.</p>
+      <a class="botao amarelo" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Pedir orçamento</a>
+    </div>
   </div>
-</section>
 
-<section id="onde">
-  <div class="miolo onde">
-    <div>
+  <div class="faixa">
+    <div class="miolo">
+      <span><b>Endereço:</b> Praça Aurélio Lombardi, 91</span>
+      <span><b>Segunda a sexta:</b> 8h às 18h</span>
+      <span><b>Sábado:</b> 8h às 13h</span>
+    </div>
+  </div>
+
+  <section id="servicos">
+    <div class="miolo duas">
+      <div>
+        <h2>O que a gente faz</h2>
+        <p class="intro">Do diagnóstico à manutenção completa. Se o que você precisa não está na lista, é só perguntar.</p>
+        <ul class="lista">
+          <li><b>Diagnóstico</b><span>Falhas, barulhos e luzes no painel</span></li>
+          <li><b>Revisão preventiva</b><span>Antes de viagem ou pela quilometragem</span></li>
+          <li><b>Motor e câmbio</b><span>Vazamentos, correias e manutenção</span></li>
+          <li><b>Suspensão e freios</b><span>Amortecedores, pastilhas e discos</span></li>
+          <li><b>Injeção eletrônica</b><span>Diagnóstico e correção de falhas</span></li>
+          <li><b>Arrefecimento</b><span>Aquecimento, radiador e mangueiras</span></li>
+        </ul>
+        <p class="obs">Tem dúvida se a gente atende o seu carro? <a href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida">Pergunte no WhatsApp</a>.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1771340012378-3c86cb649193?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <div class="orcamento" id="orcamento" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=65')">
+    <div class="caixa">
+      <h2>Como pedir orçamento</h2>
+      <ol>
+        <li><b>Chame no WhatsApp</b> e conte o que o carro está apresentando.</li>
+        <li><b>Traga o carro</b> no horário combinado para a oficina avaliar.</li>
+        <li><b>Receba o orçamento</b> e decida se quer fazer o serviço.</li>
+      </ol>
+      <a class="botao verde" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </div>
+
+  <section id="onde" class="cinza">
+    <div class="miolo">
       <h2>Onde fica</h2>
-      <p class="endereco">Praça Aurélio Lombardi, 91<br>Vila Carrão, São Paulo, SP</p>
-      <a class="botao mapa" href="https://www.google.com/maps/search/?api=1&query=Controlcar+Pra%C3%A7a+Aur%C3%A9lio+Lombardi%2C+91+Vila+Carr%C3%A3o">Abrir no mapa</a>
+      <div class="onde">
+        <iframe title="Mapa com a localização da Controlcar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Controlcar+Pra%C3%A7a+Aur%C3%A9lio+Lombardi%2C+91+Vila+Carr%C3%A3o+S%C3%A3o+Paulo&output=embed"></iframe>
+        <div>
+          <address>Praça Aurélio Lombardi, 91<br>Vila Carrão, São Paulo, SP</address>
+          <table>
+            <tr><th scope="row">Segunda a sexta</th><td>8h às 18h</td></tr>
+            <tr><th scope="row">Sábado</th><td>8h às 13h</td></tr>
+            <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+          </table>
+          <a class="botao azul" href="https://www.google.com/maps/dir/?api=1&destination=Controlcar+Pra%C3%A7a+Aur%C3%A9lio+Lombardi%2C+91+Vila+Carr%C3%A3o+S%C3%A3o+Paulo">Como chegar</a>
+          <a class="botao verde" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>(11) 94753-2538</a>
+        </div>
+      </div>
     </div>
-    <div>
-      <h2>Horário</h2>
-      <table>
-        <tr><th scope="row">Segunda a sexta</th><td>8h às 18h</td></tr>
-        <tr><th scope="row">Sábado</th><td>8h às 13h</td></tr>
-        <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
-        <tr><th scope="row">WhatsApp</th><td>(11) 94753-2538</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <div class="miolo">Controlcar, Praça Aurélio Lombardi, 91, Vila Carrão, São Paulo, SP. Página de demonstração, sem vínculo oficial até a aprovação do proprietário.</div>
+  <div class="miolo">
+    <div><b>CONTROLCAR</b>Praça Aurélio Lombardi, 91, Vila Carrão, São Paulo, SP</div>
+    <div><b>(11) 94753-2538</b>Segunda a sexta, 8h às 18h. Sábado, 8h às 13h.</div>
+    <small>Página de demonstração, sem vínculo oficial até a aprovação do proprietário. Fotos ilustrativas do Unsplash.</small>
+  </div>
 </footer>
 
-<div class="fixo"><a class="botao zap" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Chamar no WhatsApp</a></div>
+<div class="fixo"><a class="botao verde" href="https://wa.me/5511947532538?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a></div>
 
 </body>
 </html>

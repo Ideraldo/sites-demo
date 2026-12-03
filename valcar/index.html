@@ -4,297 +4,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Valcar Auto Center | Modelo de site (demonstração)</title>
+<title>Valcar Auto Center | Oficina mecânica na Vila Formosa (modelo de demonstração)</title>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
 <style>
-  :root {
-    --marinho: #0d1b2e;
-    --marinho-2: #14263f;
-    --ambar: #ffb300;
-    --ambar-escuro: #e09a00;
-    --tinta: #16202c;
-    --texto: #4a5868;
-    --linha: #e3e8ee;
-    --nevoa: #f4f6f9;
-    --branco: #ffffff;
-    --zap: #1faa59;
-    --zap-escuro: #178a47;
-    --raio: 14px;
-    --sombra: 0 10px 30px rgba(13, 27, 46, .10);
-    --titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
-    --corpo: "Barlow", "Segoe UI", system-ui, sans-serif;
-  }
+  :root { --azul: #143c8f; --azul-escuro: #0b2559; --amarelo: #ffcd05; --tinta: #1c2430; --texto: #3d4753; --cinza: #f2f3f5; --linha: #d9dde3; --zap: #1a9b50; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  body { font-family: var(--corpo); font-size: 17px; line-height: 1.6; color: var(--texto); background: var(--branco); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body { font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.55; color: var(--texto); background: #fff; }
   img { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 6px; }
-  .miolo { width: min(1140px, 100% - 44px); margin-inline: auto; }
-  h1, h2, h3 { font-family: var(--titulo); color: var(--tinta); line-height: 1.05; font-weight: 700; letter-spacing: .005em; }
-  h2 { font-size: clamp(32px, 4.6vw, 48px); }
-  .sobretitulo { font-weight: 600; color: var(--ambar-escuro); font-size: 15px; margin-bottom: 8px; }
-  .apoio { max-width: 58ch; margin-top: 12px; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .miolo { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3, .logo, .fone, nav a, .botao { font-family: "Oswald", "Arial Narrow", sans-serif; }
+  h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 600; color: var(--tinta); line-height: 1.15; }
 
-  .aviso { background: var(--tinta); color: #d6dde6; font-size: 13.5px; text-align: center; padding: 8px 16px; }
+  .aviso { background: #fff7cf; color: #4d4300; font-size: 14px; text-align: center; padding: 7px 14px; border-bottom: 1px solid #eadf9c; }
 
-  /* Cabeçalho */
-  .topo { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
-  .topo .miolo { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
-  .marca { display: flex; align-items: center; gap: 11px; font-family: var(--titulo); font-weight: 700; font-size: 25px; color: var(--tinta); line-height: 1; }
-  .marca svg { width: 38px; height: 38px; flex: none; }
-  .marca small { display: block; font-family: var(--corpo); font-weight: 500; font-size: 12.5px; color: var(--texto); margin-top: 3px; letter-spacing: .02em; }
-  .menu { display: flex; align-items: center; gap: 28px; font-weight: 500; font-size: 16px; color: var(--tinta); }
-  .menu a:not(.botao):hover { color: var(--ambar-escuro); }
+  /* Cabeçalho: logo à esquerda, telefone à direita, menu em faixa */
+  .cabecalho .miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+  .logo { display: inline-block; text-decoration: none; background: var(--azul); color: #fff; padding: 9px 20px 10px; border-radius: 50% / 46%; border: 3px solid var(--amarelo); text-align: center; line-height: 1; transform: rotate(-2deg); }
+  .logo b { display: block; font-size: 30px; font-weight: 600; letter-spacing: .04em; }
+  .logo span { display: block; font-size: 12.5px; font-weight: 500; letter-spacing: .22em; color: var(--amarelo); margin-top: 3px; }
+  .contato-topo { text-align: right; }
+  .contato-topo em { display: block; font-size: 17px; color: var(--tinta); margin-bottom: 6px; }
+  .fone { display: inline-flex; align-items: center; gap: 9px; background: var(--zap); color: #fff; text-decoration: none; font-size: 21px; font-weight: 500; padding: 8px 16px; border-radius: 4px; }
+  .fone svg { width: 22px; height: 22px; }
+  nav { background: var(--azul); position: sticky; top: 0; z-index: 10; }
+  nav .miolo { display: flex; gap: 4px; }
+  nav a { color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; letter-spacing: .03em; padding: 13px 18px; }
+  nav a:hover { background: var(--azul-escuro); }
 
-  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--corpo); font-weight: 600; font-size: 16.5px; line-height: 1; padding: 15px 22px; border-radius: 10px; border: 0; cursor: pointer; transition: background .15s, transform .15s; }
-  .botao svg { width: 20px; height: 20px; flex: none; }
-  .botao.zap { background: var(--zap); color: var(--branco); }
-  .botao.zap:hover { background: var(--zap-escuro); }
-  .botao.claro { background: rgba(255,255,255,.12); color: var(--branco); border: 1.5px solid rgba(255,255,255,.5); }
-  .botao.claro:hover { background: rgba(255,255,255,.2); }
-  .botao.ambar { background: var(--ambar); color: var(--tinta); }
-  .botao.ambar:hover { background: var(--ambar-escuro); }
-  .botao.pequeno { padding: 12px 18px; font-size: 15.5px; }
+  /* Abertura: foto inteira, texto centralizado */
+  .abertura { position: relative; background: #222 center / cover no-repeat; color: #fff; text-align: center; }
+  .abertura::before { content: ""; position: absolute; inset: 0; background: rgba(8, 16, 34, .58); }
+  .abertura .miolo { position: relative; padding: 92px 0 100px; }
+  h1 { font-size: clamp(34px, 5.6vw, 58px); font-weight: 600; line-height: 1.12; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  .abertura p { font-size: 21px; max-width: 36em; margin: 16px auto 28px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-size: 20px; font-weight: 500; letter-spacing: .02em; padding: 13px 26px; border-radius: 4px; }
+  .botao svg { width: 22px; height: 22px; }
+  .botao.amarelo { background: var(--amarelo); color: var(--tinta); }
+  .botao.amarelo:hover { background: #f0bf00; }
+  .botao.verde { background: var(--zap); color: #fff; }
+  .botao.azul { background: var(--azul); color: #fff; }
 
-  /* Abertura */
-  .abertura { position: relative; color: var(--branco); background: var(--marinho); isolation: isolate; }
-  .abertura .foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
-  .abertura::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,27,46,.96) 0%, rgba(13,27,46,.86) 42%, rgba(13,27,46,.35) 100%); }
-  .abertura .miolo { padding: 96px 0 150px; }
-  .selo { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,0,.14); color: var(--ambar); border: 1px solid rgba(255,179,0,.45); font-weight: 600; font-size: 14.5px; padding: 6px 13px; border-radius: 99px; margin-bottom: 22px; }
-  .selo svg { width: 16px; height: 16px; }
-  h1 { color: var(--branco); font-size: clamp(44px, 7.2vw, 84px); max-width: 13ch; text-wrap: balance; }
-  .abertura p { font-size: 19.5px; max-width: 46ch; color: #d3dbe6; margin: 20px 0 32px; }
-  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .faixa { background: var(--azul-escuro); color: #fff; }
+  .faixa .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; padding: 15px 0; font-size: 18px; }
+  .faixa b { color: var(--amarelo); font-weight: 600; }
 
-  /* Faixa de informações sobreposta */
-  .infos { position: relative; z-index: 2; margin-top: -74px; }
-  .infos ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); border: 1px solid var(--linha); overflow: hidden; }
-  .infos li { display: flex; gap: 16px; align-items: flex-start; padding: 26px 28px; border-left: 1px solid var(--linha); }
-  .infos li:first-child { border-left: 0; }
-  .icone { flex: none; width: 46px; height: 46px; border-radius: 12px; background: #fff5d9; color: var(--ambar-escuro); display: grid; place-items: center; }
-  .icone svg { width: 24px; height: 24px; }
-  .infos strong { display: block; font-family: var(--titulo); font-size: 21px; color: var(--tinta); line-height: 1.15; margin-bottom: 3px; }
-  .infos span { font-size: 15.5px; line-height: 1.45; display: block; }
+  section { padding: 70px 0; }
+  .duas { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+  .duas img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border: 6px solid #fff; box-shadow: 0 2px 14px rgba(0,0,0,.18); }
+  .intro { margin: 12px 0 22px; }
+  .lista { list-style: none; columns: 2; column-gap: 34px; }
+  .lista li { break-inside: avoid; padding: 11px 0 11px 22px; border-bottom: 1px solid var(--linha); position: relative; }
+  .lista li::before { content: ""; position: absolute; left: 0; top: 20px; width: 10px; height: 10px; background: var(--amarelo); border: 2px solid var(--azul); }
+  .lista b { color: var(--tinta); font-weight: 600; display: block; }
+  .lista span { font-size: 16.5px; }
+  .obs { margin-top: 20px; font-size: 16.5px; }
+  .obs a { color: var(--azul); font-weight: 600; }
 
-  section { padding: 92px 0; }
+  /* Orçamento: caixa sobre foto */
+  .orcamento { background: #333 center / cover no-repeat; position: relative; padding: 76px 0; }
+  .orcamento::before { content: ""; position: absolute; inset: 0; background: rgba(11, 37, 89, .5); }
+  .caixa { position: relative; background: #fff; max-width: 640px; margin: 0 auto; padding: 36px 40px 40px; border-top: 6px solid var(--amarelo); }
+  .caixa ol { margin: 18px 0 26px 22px; }
+  .caixa li { padding: 6px 0 6px 6px; }
+  .caixa li::marker { font-family: "Oswald", sans-serif; font-weight: 600; color: var(--azul); font-size: 21px; }
+  .caixa li b { color: var(--tinta); }
 
-  /* Serviços */
-  .cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
-  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .servico { background: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio); padding: 28px 26px; transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .servico:hover { border-color: #cfd8e3; box-shadow: var(--sombra); transform: translateY(-2px); }
-  .servico .icone { background: var(--marinho); color: var(--ambar); margin-bottom: 18px; }
-  .servico h3 { font-size: 24px; margin-bottom: 6px; }
-  .servico p { font-size: 16px; }
-  .nota { font-size: 14.5px; margin-top: 22px; color: #6b7888; }
+  .cinza { background: var(--cinza); }
+  .onde { display: grid; grid-template-columns: 1.3fr .7fr; gap: 34px; margin-top: 26px; }
+  iframe { width: 100%; height: 100%; min-height: 360px; border: 1px solid var(--linha); }
+  address { font-style: normal; font-size: 19px; color: var(--tinta); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  th, td { text-align: left; font-weight: 400; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  td { text-align: right; font-weight: 600; color: var(--tinta); }
+  .onde .botao { width: 100%; margin-bottom: 10px; font-size: 18px; }
 
-  /* Como funciona */
-  .faixa-cinza { background: var(--nevoa); }
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .duas .foto-lateral { border-radius: 18px; aspect-ratio: 4 / 4.2; width: 100%; object-fit: cover; box-shadow: var(--sombra); }
-  .passos { list-style: none; counter-reset: passo; margin-top: 30px; display: grid; gap: 22px; }
-  .passos li { counter-increment: passo; display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: start; }
-  .passos li::before { content: counter(passo); width: 48px; height: 48px; border-radius: 50%; background: var(--ambar); color: var(--tinta); font-family: var(--titulo); font-weight: 700; font-size: 24px; display: grid; place-items: center; }
-  .passos strong { display: block; font-family: var(--titulo); font-size: 23px; color: var(--tinta); line-height: 1.2; }
-  .passos p { font-size: 16.5px; }
-  .duas .botao { margin-top: 32px; }
+  footer { background: var(--azul-escuro); color: #c6d2ea; padding: 36px 0 96px; font-size: 16px; }
+  footer .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; }
+  footer b { display: block; font-family: "Oswald", sans-serif; font-size: 22px; font-weight: 500; color: #fff; letter-spacing: .03em; }
+  footer small { display: block; width: 100%; font-size: 14px; color: #93a4c6; border-top: 1px solid rgba(255,255,255,.15); padding-top: 16px; }
 
-  /* Localização */
-  .local { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; margin-top: 40px; align-items: stretch; }
-  .mapa { border: 0; width: 100%; height: 100%; min-height: 380px; border-radius: var(--raio); background: var(--nevoa); }
-  .cartao { background: var(--marinho); color: #d3dbe6; border-radius: var(--raio); padding: 32px 30px; display: flex; flex-direction: column; }
-  .cartao h3 { color: var(--branco); font-size: 26px; margin-bottom: 4px; }
-  .cartao address { font-style: normal; font-size: 17px; margin-bottom: 22px; }
-  .cartao dl { display: grid; grid-template-columns: 1fr auto; row-gap: 11px; font-size: 16.5px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14); margin-bottom: 24px; }
-  .cartao dd { color: var(--branco); font-weight: 600; text-align: right; }
-  .cartao .botao { margin-top: auto; }
-  .cartao .botao + .botao { margin-top: 10px; }
-
-  /* Chamada final */
-  .final { background: var(--marinho); color: var(--branco); padding: 70px 0; background-image: radial-gradient(circle at 85% 20%, rgba(255,179,0,.16), transparent 45%); }
-  .final .miolo { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
-  .final h2 { color: var(--branco); max-width: 18ch; }
-  .final p { color: #c5cfdb; margin-top: 8px; }
-
-  footer { background: #091322; color: #9fb0c3; font-size: 14.5px; padding: 28px 0 100px; }
-  footer .miolo { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  .fixo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: none; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--linha); box-shadow: 0 -6px 20px rgba(13,27,46,.08); }
+  .fixo { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 8px 10px; background: #fff; border-top: 1px solid var(--linha); }
   .fixo .botao { width: 100%; }
 
-  @media (max-width: 960px) {
-    .grade { grid-template-columns: repeat(2, 1fr); }
-    .duas { grid-template-columns: 1fr; gap: 36px; }
-    .duas .foto-lateral { aspect-ratio: 16 / 10; }
-    .local { grid-template-columns: 1fr; }
-    .mapa { min-height: 320px; }
-  }
-  @media (max-width: 760px) {
-    .menu a:not(.botao) { display: none; }
-    .topo .miolo { height: 64px; }
-    .marca { font-size: 22px; }
-    .marca svg { width: 34px; height: 34px; }
-    .menu .botao { display: none; }
-    .abertura .miolo { padding: 60px 0 120px; }
-    .abertura::after { background: linear-gradient(180deg, rgba(13,27,46,.9) 0%, rgba(13,27,46,.82) 100%); }
-    .abertura p { font-size: 18px; }
-    .acoes .botao { width: 100%; }
-    .infos ul { grid-template-columns: 1fr; }
-    .infos li { border-left: 0; border-top: 1px solid var(--linha); padding: 20px 22px; }
-    .infos li:first-child { border-top: 0; }
-    section { padding: 64px 0; }
-    .grade { grid-template-columns: 1fr; gap: 14px; }
-    .servico { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; padding: 20px; }
-    .servico .icone { margin-bottom: 0; grid-row: span 2; }
-    .servico h3 { font-size: 22px; margin-bottom: 2px; }
-    .final .botao { width: 100%; }
+  @media (max-width: 800px) {
+    .cabecalho .miolo { padding: 12px 0; }
+    .logo b { font-size: 24px; } .logo span { font-size: 11px; }
+    .contato-topo em { display: none; }
+    .fone { font-size: 17px; padding: 8px 12px; }
+    nav .miolo { justify-content: space-between; width: 100%; }
+    nav a { font-size: 15.5px; padding: 11px 10px; flex: 1; text-align: center; }
+    .abertura .miolo { padding: 60px 0 66px; }
+    .abertura p { font-size: 19px; }
+    .faixa .miolo { flex-direction: column; }
+    section { padding: 50px 0; }
+    .duas, .onde { grid-template-columns: 1fr; gap: 28px; }
+    .lista { columns: 1; }
+    .orcamento { padding: 40px 0; }
+    .caixa { padding: 26px 22px 30px; margin: 0 20px; }
     .fixo { display: block; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9.3 8.3c-.5 3.2 2.6 6.4 6 6.300l.9-1.500-1.900-1.100-.8.800c-.9-.400-1.600-1.100-2-2l.8-.800L11.200 8l-1.900.3Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-pino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.500a7 7 0 0 1 14 0C19 14.900 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.600"/></symbol>
-    <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.200 2"/></symbol>
-    <symbol id="i-balao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 11.500a8.500 8.500 0 0 1-12.600 7.400L3.500 20l1.200-4.200A8.500 8.500 0 1 1 20.500 11.500Z"/></symbol>
-    <symbol id="i-chave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.700 6.300a4 4 0 0 0 5 5L11 20a2.100 2.100 0 0 1-3-3l8.700-8.700"/><path d="M14.700 6.300 17.500 3.500a4 4 0 0 0-5.300 5.300"/></symbol>
-    <symbol id="i-disco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v1M12 17.500v1M5.500 12h1M17.500 12h1"/></symbol>
-    <symbol id="i-mola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500v3M12 18.500v3M7 6.500h10l-10 4h10l-10 4h10l-10 4h10"/></symbol>
-    <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.300 6 11a6 6 0 0 1-12 0c0-4.700 6-11 6-11Z"/><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M9.500 3v3.500M14.500 3v3.500M9.500 17.500V21M14.500 17.500V21M3 9.500h3.500M3 14.500h3.500M17.500 9.500H21M17.500 14.500H21"/></symbol>
-    <symbol id="i-termo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.500V5a2 2 0 0 1 4 0v8.500a4 4 0 1 1-4 0Z"/><path d="M12 9v8"/></symbol>
-    <symbol id="i-rota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.500 21 3l-8.500 18-2-7.500L3 11.500Z"/></symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9.300 8.300c-.5 3.200 2.600 6.400 6 6.300l.9-1.500-1.900-1.100-.8.8c-.9-.4-1.600-1.100-2-2l.8-.8L11.200 8l-1.900.3Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
 
-<div class="aviso">Demonstração: modelo de site feito para a Valcar Auto Center. Não é o site oficial. Fotos ilustrativas e lista de serviços de exemplo.</div>
+<div class="aviso">Modelo de demonstração feito para a Valcar Auto Center. Não é o site oficial. Fotos ilustrativas e lista de serviços de exemplo.</div>
 
-<header class="topo">
+<header class="cabecalho">
   <div class="miolo">
-    <a class="marca" href="#" aria-label="Valcar Auto Center, início">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0d1b2e"/><path d="M10 12h5.200L20 24.500 24.800 12H30l-7.400 17h-5.200L10 12Z" fill="#ffb300"/></svg>
-      <span>Valcar<small>Auto Center</small></span>
-    </a>
-    <nav class="menu" aria-label="Principal">
-      <a href="#servicos">Serviços</a>
-      <a href="#orcamento">Orçamento</a>
-      <a href="#onde">Onde fica</a>
-      <a class="botao zap pequeno" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
-    </nav>
+    <a class="logo" href="#" aria-label="Valcar Auto Center"><b>VALCAR</b><span>AUTO CENTER</span></a>
+    <div class="contato-topo">
+      <em>Seu carro na Vila Formosa</em>
+      <a class="fone" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>(11) 95479-9393</a>
+    </div>
   </div>
 </header>
+<nav aria-label="Principal">
+  <div class="miolo">
+    <a href="#servicos">Serviços</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="#onde">Onde fica</a>
+  </div>
+</nav>
 
 <main>
-  <div class="abertura">
-    <img class="foto" src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1800&q=70" alt="">
+  <div class="abertura" style="background-image:url('https://images.unsplash.com/photo-1767681092416-bccf9410bda4?auto=format&fit=crop&w=1800&q=70')">
     <div class="miolo">
-      <span class="selo"><svg aria-hidden="true"><use href="#i-pino"/></svg>Vila Formosa, São Paulo</span>
-      <h1>Oficina mecânica perto de você</h1>
-      <p>Conte pelo WhatsApp o que o seu carro está apresentando, combine um horário e receba o orçamento da oficina.</p>
-      <div class="acoes">
-        <a class="botao zap" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir orçamento no WhatsApp</a>
-        <a class="botao claro" href="#servicos">Ver serviços</a>
-      </div>
+      <h1>Oficina mecânica na Vila Formosa</h1>
+      <p>Conte pelo WhatsApp o que o seu carro está apresentando e combine um horário para trazer.</p>
+      <a class="botao amarelo" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Pedir orçamento</a>
     </div>
   </div>
 
-  <div class="infos">
+  <div class="faixa">
     <div class="miolo">
-      <ul>
-        <li><span class="icone"><svg aria-hidden="true"><use href="#i-pino"/></svg></span><div><strong>Av. Renata, 273</strong><span>Vila Formosa, São Paulo</span></div></li>
-        <li><span class="icone"><svg aria-hidden="true"><use href="#i-relogio"/></svg></span><div><strong>Segunda a sexta, 8h às 19h</strong><span>Sábado, 8h às 15h</span></div></li>
-        <li><span class="icone"><svg aria-hidden="true"><use href="#i-balao"/></svg></span><div><strong>(11) 95479-9393</strong><span>Atendimento pelo WhatsApp</span></div></li>
-      </ul>
+      <span><b>Endereço:</b> Av. Renata, 273</span>
+      <span><b>Segunda a sexta:</b> 8h às 19h</span>
+      <span><b>Sábado:</b> 8h às 15h</span>
     </div>
   </div>
 
   <section id="servicos">
-    <div class="miolo">
-      <div class="cabeca">
-        <div>
-          <p class="sobretitulo">O que a oficina faz</p>
-          <h2>Principais serviços</h2>
-        </div>
-        <a class="botao ambar pequeno" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Perguntar sobre outro serviço</a>
-      </div>
-      <div class="grade">
-        <article class="servico"><span class="icone"><svg aria-hidden="true"><use href="#i-chave"/></svg></span><h3>Revisão preventiva</h3><p>Antes de viagem ou conforme a quilometragem do carro.</p></article>
-        <article class="servico"><span class="icone"><svg aria-hidden="true"><use href="#i-disco"/></svg></span><h3>Freios</h3><p>Pastilhas, discos, fluido e regulagem.</p></article>
-        <article class="servico"><span class="icone"><svg aria-hidden="true"><use href="#i-mola"/></svg></span><h3>Suspensão e direção</h3><p>Barulhos, folgas e amortecedores.</p></article>
-        <article class="servico"><span class="icone"><svg aria-hidden="true"><use href="#i-gota"/></svg></span><h3>Troca de óleo e filtros</h3><p>Óleo e filtros conforme o motor do seu carro.</p></article>
-        <article class="servico"><span class="icone"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><h3>Injeção eletrônica</h3><p>Diagnóstico e correção de falhas.</p></article>
-        <article class="servico"><span class="icone"><svg aria-hidden="true"><use href="#i-termo"/></svg></span><h3>Motor e arrefecimento</h3><p>Correias, vazamentos e superaquecimento.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="orcamento" class="faixa-cinza">
     <div class="miolo duas">
-      <img class="foto-lateral" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1100&q=70" alt="" loading="lazy">
       <div>
-        <p class="sobretitulo">Sem sair de casa</p>
-        <h2>Como pedir seu orçamento</h2>
-        <ol class="passos">
-          <li><div><strong>Chame no WhatsApp</strong><p>Conte o que o carro está apresentando e combine o melhor horário.</p></div></li>
-          <li><div><strong>Leve o carro</strong><p>A oficina avalia o veículo e passa o orçamento.</p></div></li>
-          <li><div><strong>Aprove o serviço</strong><p>Com o orçamento aprovado, o serviço é feito e você é avisado para retirar o carro.</p></div></li>
-        </ol>
-        <a class="botao zap" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#i-zap"/></svg>Começar pelo WhatsApp</a>
+        <h2>O que a gente faz</h2>
+        <p class="intro">Do serviço rápido à manutenção mais completa. Se o que você precisa não está na lista, é só perguntar.</p>
+        <ul class="lista">
+          <li><b>Revisão preventiva</b><span>Antes de viagem ou pela quilometragem</span></li>
+          <li><b>Freios</b><span>Pastilhas, discos e fluido</span></li>
+          <li><b>Suspensão e direção</b><span>Barulhos, folgas e amortecedores</span></li>
+          <li><b>Troca de óleo e filtros</b><span>Conforme o motor do carro</span></li>
+          <li><b>Injeção eletrônica</b><span>Diagnóstico e correção de falhas</span></li>
+          <li><b>Motor e arrefecimento</b><span>Correias, vazamentos e aquecimento</span></li>
+        </ul>
+        <p class="obs">Tem dúvida se a gente atende o seu carro? <a href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida">Pergunte no WhatsApp</a>.</p>
       </div>
+      <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy">
     </div>
   </section>
 
-  <section id="onde">
-    <div class="miolo">
-      <p class="sobretitulo">Vila Formosa, zona leste</p>
-      <h2>Onde fica</h2>
-      <div class="local">
-        <iframe class="mapa" title="Mapa com a localização da Valcar Auto Center" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Valcar+Auto+Center+Av.+Renata+273+Vila+Formosa+S%C3%A3o+Paulo&output=embed"></iframe>
-        <div class="cartao">
-          <h3>Valcar Auto Center</h3>
-          <address>Av. Renata, 273<br>Vila Formosa, São Paulo, SP</address>
-          <dl>
-            <dt>Segunda a sexta</dt><dd>8h às 19h</dd>
-            <dt>Sábado</dt><dd>8h às 15h</dd>
-            <dt>Domingo</dt><dd>Fechado</dd>
-          </dl>
-          <a class="botao ambar" href="https://www.google.com/maps/dir/?api=1&destination=Valcar+Auto+Center+Av.+Renata+273+Vila+Formosa+S%C3%A3o+Paulo"><svg aria-hidden="true"><use href="#i-rota"/></svg>Traçar rota</a>
-          <a class="botao claro" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#i-zap"/></svg>(11) 95479-9393</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="final">
-    <div class="miolo">
-      <div>
-        <h2>Seu carro está pedindo oficina?</h2>
-        <p>Mande uma mensagem e combine o melhor horário.</p>
-      </div>
-      <a class="botao zap" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir orçamento no WhatsApp</a>
+  <div class="orcamento" id="orcamento" style="background-image:url('https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=1800&q=65')">
+    <div class="caixa">
+      <h2>Como pedir orçamento</h2>
+      <ol>
+        <li><b>Chame no WhatsApp</b> e conte o que o carro está apresentando.</li>
+        <li><b>Traga o carro</b> no horário combinado para a oficina avaliar.</li>
+        <li><b>Receba o orçamento</b> e decida se quer fazer o serviço.</li>
+      </ol>
+      <a class="botao verde" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
     </div>
   </div>
+
+  <section id="onde" class="cinza">
+    <div class="miolo">
+      <h2>Onde fica</h2>
+      <div class="onde">
+        <iframe title="Mapa com a localização da Valcar Auto Center" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Valcar+Auto+Center+Av.+Renata+273+Vila+Formosa+S%C3%A3o+Paulo&output=embed"></iframe>
+        <div>
+          <address>Av. Renata, 273<br>Vila Formosa, São Paulo, SP</address>
+          <table>
+            <tr><th scope="row">Segunda a sexta</th><td>8h às 19h</td></tr>
+            <tr><th scope="row">Sábado</th><td>8h às 15h</td></tr>
+            <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+          </table>
+          <a class="botao azul" href="https://www.google.com/maps/dir/?api=1&destination=Valcar+Auto+Center+Av.+Renata+273+Vila+Formosa+S%C3%A3o+Paulo">Como chegar</a>
+          <a class="botao verde" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>(11) 95479-9393</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="miolo">
-    <span>Valcar Auto Center, Av. Renata, 273, Vila Formosa, São Paulo, SP</span>
-    <span>Página de demonstração, sem vínculo oficial até a aprovação do proprietário. Fotos ilustrativas do Unsplash.</span>
+    <div><b>VALCAR AUTO CENTER</b>Av. Renata, 273, Vila Formosa, São Paulo, SP</div>
+    <div><b>(11) 95479-9393</b>Segunda a sexta, 8h às 19h. Sábado, 8h às 15h.</div>
+    <small>Página de demonstração, sem vínculo oficial até a aprovação do proprietário. Fotos ilustrativas do Unsplash.</small>
   </div>
 </footer>
 
-<div class="fixo"><a class="botao zap" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a></div>
+<div class="fixo"><a class="botao verde" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a></div>
 
 </body>
 </html>
