@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Valcar Auto Center | Modelo de site (demonstração)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
+<style>
+  :root {
+    --parede: #1b3f94;      /* azul de fachada pintada */
+    --parede-sombra: #15327a;
+    --faixa: #ffc916;       /* amarelo de letreiro */
+    --concreto: #e3e6e8;    /* piso de oficina */
+    --grafite: #1c2126;
+    --cal: #ffffff;
+    --zap: #128c4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Archivo", "Segoe UI", system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: var(--grafite); background: var(--concreto); }
+  a { color: inherit; }
+  a:focus-visible, .botao:focus-visible { outline: 3px solid var(--grafite); outline-offset: 3px; }
+  .miolo { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  .aviso { background: var(--grafite); color: var(--cal); font-size: 13.5px; text-align: center; padding: 9px 14px; }
+
+  /* Fachada: o letreiro é o destaque da página */
+  .fachada { background: var(--parede); color: var(--cal); padding: 64px 0 0; position: relative; overflow: hidden; }
+  .fachada::before { content: ""; position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(255,255,255,.07), transparent 38%),
+      repeating-linear-gradient(90deg, transparent 0 118px, rgba(0,0,0,.07) 118px 120px); pointer-events: none; }
+  .letreiro { position: relative; font-family: "Archivo Black", "Archivo", Impact, sans-serif; font-weight: 400; line-height: .92; letter-spacing: -.01em; text-transform: uppercase; }
+  .letreiro .nome { display: block; font-size: clamp(64px, 17vw, 190px); color: var(--faixa); text-shadow: 5px 5px 0 var(--parede-sombra); }
+  .letreiro .ramo { display: block; font-size: clamp(26px, 6.2vw, 68px); margin-top: 10px; }
+  .chamada { position: relative; max-width: 46ch; font-size: 19px; margin: 26px 0 30px; color: #dfe7fa; }
+  .acoes { position: relative; display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 46px; }
+  .botao { display: inline-block; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 24px; border-radius: 6px; }
+  .botao.zap { background: var(--zap); color: var(--cal); box-shadow: 0 4px 0 #0b5a2f; }
+  .botao.liso { background: transparent; color: var(--cal); border: 2px solid rgba(255,255,255,.6); }
+  .rodape-fachada { position: relative; background: var(--faixa); color: var(--grafite); }
+  .rodape-fachada .miolo { display: flex; flex-wrap: wrap; gap: 6px 36px; padding-top: 14px; padding-bottom: 14px; font-weight: 600; }
+
+  section { padding: 70px 0; }
+  h2 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 8px; }
+  .apoio { color: #4d5861; max-width: 56ch; margin-bottom: 30px; }
+
+  /* Tabela de serviços, como a placa pendurada no balcão */
+  .placa { background: var(--cal); border: 3px solid var(--grafite); border-radius: 4px; padding: 6px 26px; columns: 2; column-gap: 46px; }
+  .placa li { list-style: none; break-inside: avoid; padding: 17px 0; border-bottom: 2px dotted #b7bfc5; }
+  .placa strong { display: block; font-size: 19px; font-weight: 600; }
+  .placa span { color: #4d5861; font-size: 15.5px; }
+
+  .piso { background: var(--grafite); color: var(--cal); }
+  .piso .apoio { color: #b3bcc3; }
+  .passos { list-style: none; counter-reset: passo; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .passos li { counter-increment: passo; border-top: 6px solid var(--faixa); padding-top: 16px; }
+  .passos li::before { content: counter(passo); font-family: "Archivo Black", sans-serif; font-size: 44px; line-height: 1; color: var(--faixa); display: block; margin-bottom: 8px; }
+  .passos strong { display: block; font-size: 19px; margin-bottom: 4px; }
+  .passos p { color: #c9d0d6; font-size: 16px; }
+
+  .onde { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
+  .endereco { font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 20px; }
+  .onde .botao.mapa { background: var(--parede); color: var(--cal); }
+  table { width: 100%; border-collapse: collapse; background: var(--cal); border: 3px solid var(--grafite); border-radius: 4px; }
+  th, td { text-align: left; padding: 13px 18px; border-bottom: 2px dotted #b7bfc5; font-weight: 400; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  td { font-weight: 600; text-align: right; }
+
+  footer { background: var(--parede-sombra); color: #cfd9f3; font-size: 14px; padding: 24px 0 96px; }
+  .fixo { position: fixed; left: 0; right: 0; bottom: 0; display: none; padding: 10px 14px; background: var(--cal); border-top: 3px solid var(--grafite); z-index: 5; }
+  .fixo .botao { display: block; text-align: center; }
+
+  @media (max-width: 760px) {
+    .placa { columns: 1; padding: 4px 18px; }
+    .passos { grid-template-columns: 1fr; gap: 26px; }
+    .onde { grid-template-columns: 1fr; }
+    .fachada { padding-top: 44px; }
+    .fixo { display: block; }
+    section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso">Demonstração: modelo de site feito para a Valcar Auto Center. Não é o site oficial. A lista de serviços é um exemplo a confirmar com a oficina.</div>
+
+<header class="fachada">
+  <div class="miolo">
+    <h1 class="letreiro"><span class="nome">Valcar</span><span class="ramo">Auto Center</span></h1>
+    <p class="chamada">Oficina mecânica na Vila Formosa. Chame no WhatsApp, conte o que o carro está apresentando e peça seu orçamento.</p>
+    <div class="acoes">
+      <a class="botao zap" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Pedir orçamento no WhatsApp</a>
+      <a class="botao liso" href="#onde">Ver endereço e horário</a>
+    </div>
+  </div>
+  <div class="rodape-fachada">
+    <div class="miolo">
+      <span>Av. Renata, 273, Vila Formosa</span>
+      <span>Segunda a sexta, 8h às 19h</span>
+      <span>Sábado, 8h às 15h</span>
+    </div>
+  </div>
+</header>
+
+<section id="servicos">
+  <div class="miolo">
+    <h2>Principais serviços</h2>
+    <p class="apoio">Não achou o que precisa? Pergunte no WhatsApp.</p>
+    <ul class="placa">
+      <li><strong>Revisão preventiva</strong><span>Antes de viagem ou conforme a quilometragem.</span></li>
+      <li><strong>Freios</strong><span>Pastilhas, discos, fluido e regulagem.</span></li>
+      <li><strong>Suspensão e direção</strong><span>Barulhos, folgas e amortecedores.</span></li>
+      <li><strong>Troca de óleo e filtros</strong><span>Conforme o seu motor.</span></li>
+      <li><strong>Injeção eletrônica</strong><span>Diagnóstico e correção de falhas.</span></li>
+      <li><strong>Motor e arrefecimento</strong><span>Correias, vazamentos e superaquecimento.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="piso" id="orcamento">
+  <div class="miolo">
+    <h2>Como pedir seu orçamento</h2>
+    <p class="apoio">Três passos, tudo pelo WhatsApp.</p>
+    <ol class="passos">
+      <li><strong>Chame no WhatsApp</strong><p>Conte o que o carro está apresentando e combine o melhor horário.</p></li>
+      <li><strong>Leve o carro</strong><p>A oficina avalia o veículo e passa o orçamento.</p></li>
+      <li><strong>Aprove o serviço</strong><p>Com o orçamento aprovado, o serviço é feito e você é avisado para retirar o carro.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="onde">
+  <div class="miolo onde">
+    <div>
+      <h2>Onde fica</h2>
+      <p class="endereco">Av. Renata, 273<br>Vila Formosa, São Paulo, SP</p>
+      <a class="botao mapa" href="https://www.google.com/maps/search/?api=1&query=Valcar+Auto+Center+Av.+Renata+273+Vila+Formosa">Abrir no mapa</a>
+    </div>
+    <div>
+      <h2>Horário</h2>
+      <table>
+        <tr><th scope="row">Segunda a sexta</th><td>8h às 19h</td></tr>
+        <tr><th scope="row">Sábado</th><td>8h às 15h</td></tr>
+        <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+        <tr><th scope="row">WhatsApp</th><td>(11) 95479-9393</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="miolo">Valcar Auto Center, Av. Renata, 273, Vila Formosa, São Paulo. Página de demonstração, sem vínculo oficial até a aprovação do proprietário.</div>
+</footer>
+
+<div class="fixo"><a class="botao zap" href="https://wa.me/5511954799393?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento">Chamar no WhatsApp</a></div>
+
+</body>
+</html>
